@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GetSnack – Redesign (gestor)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/features.css">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+<div class="lgn" id="lgn" role="main" aria-label="Entrar no GetSnack">
+ <div class="lgn-art" aria-hidden="true"></div>
+ <div class="lgn-pn"><div class="lgn-brand" aria-hidden="true"><span class="lgn-ic" id="lgic"></span><b>Getsnack</b></div>
+  <form class="lgn-f" id="lgnf" novalidate>
+   <h1>Entrar</h1><p class="lgn-s">Acesse sua conta para continuar.</p>
+   <div class="lgn-er" id="lgner" role="alert" hidden></div>
+   <div class="gs-field"><label class="gs-label" for="lge">E-mail</label><input class="gs-input" id="lge" type="email" autocomplete="username" placeholder="voce@empresa.com"><span class="gs-error" hidden>Informe um e-mail válido.</span></div>
+   <div class="gs-field"><label class="gs-label" for="lgp">Senha</label><div class="us-pw"><input class="gs-input" id="lgp" type="password" autocomplete="current-password" placeholder="Sua senha"><button type="button" class="us-eye" id="lgeye" aria-label="Mostrar senha"></button></div><span class="gs-error" hidden>Informe a senha.</span></div>
+   <button class="gs-btn gs-btn--primary lgn-b" id="lgb" type="submit"><span>Entrar</span></button>
+   <p class="lgn-h">Problemas para entrar? Fale com o gestor da sua equipe ou com o suporte GetSnack.</p>
+  </form>
+  <footer class="lgn-ft">© 2026 GetSnack. Todos os direitos reservados.</footer>
+ </div>
+</div>
+<div class="ov" id="ov"></div>
+<aside id="sb">
+  <button class="tg" id="tg" aria-label="Recolher menu"></button>
+  <div class="top"><div class="tile"><svg viewBox="0 0 161 160"><path d="M83.4129 88.6572C79.9151 88.6572 75.0921 86.9075 75.0921 82.3177C75.0921 75.965 81.8829 74.8712 86.2548 74.8712C98.0734 74.8712 104.644 79.6941 109.249 91.0744C100.491 88.6572 92.8258 88.6572 83.4129 88.6572ZM78.808 20.3566C110.085 20.3566 130.366 34.8002 144.885 56.2757C149.438 50.4108 154.839 45.2283 160.922 40.8816C142.121 15.8318 115.719 -0.000183105 77.934 -0.000183105C36.7811 -0.000183105 0 34.5938 0 78.3689C0 123.251 30.4264 156.52 75.9661 156.52C91.9518 156.52 111.435 150.18 123.036 138.58C124.786 145.576 126.753 152.584 129.171 159.375L145.554 153.177L147.124 152.584C140.05 133.989 138.031 108.693 130.135 88.7221C122.869 70.358 110.638 56.4821 84.9429 56.4821C69.8446 56.4821 53.8589 65.6767 53.8589 82.3177C53.8589 97.4155 66.7713 106.828 81.0072 106.828C91.514 106.828 113.623 105.298 117.57 118.66C107.488 129.386 89.7659 136.163 74.874 136.163C41.1662 136.163 20.3575 111.651 20.3575 78.3689C20.3575 44.2261 46.8499 20.3566 78.808 20.3566Z"/></svg></div><span class="nm">Getsnack</span><button class="xb" id="xb" aria-label="Fechar menu"></button></div>
+  <nav id="nav"></nav>
+  <div class="foot">
+    <div class="pop" id="pop">
+      <a class="pi" href="design-system/index.html" style="text-decoration:none"><i id="i3"></i><span>Design System</span></a>
+      <div class="dv"></div>
+      <button class="pi" data-logout><i id="i2"></i><span>Sair</span></button>
+    </div>
+    <button class="pc" id="pc"><div class="av">RA</div><div class="pt"><b>Rayane Araujo</b><small>Gestor</small></div><span class="cx" id="cx"></span></button>
+  </div>
+</aside>
+<div class="mn">
+  <header class="hd"><button class="hb" id="hb" aria-label="Abrir menu"></button><nav class="crumbs" id="bc" aria-label="Você está em"></nav><div class="ha" id="ha"></div></header>
+  <div class="tb" id="tb"></div>
+  <div class="ct" id="ct"></div>
+</div>
+<script src="js/core/app.js"></script>
+<script src="js/pages/indicadores.js"></script>
+<script src="js/pages/tarefas.js"></script>
+<script src="js/pages/vendas.js"></script>
+<script src="js/core/info-tip.js"></script>
+<script src="js/pages/conciliacao.js"></script>
+<script src="js/pages/relatorios-impressao.js"></script>
+<script src="js/pages/relatorio-reposicoes.js"></script>
+<script src="js/pages/historicos.js"></script>
+<script src="js/pages/estoque.js"></script>
+<script src="js/core/select.js"></script>
+<script src="js/core/loading.js"></script>
+<script src="js/core/chart-tooltip.js"></script>
+<script src="js/pages/usuarios.js"></script>
+<script src="js/pages/dashboard.js"></script>
+<script src="js/pages/login.js"></script>
+<script src="js/core/feedback.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

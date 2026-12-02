@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GetSnack – Design System</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/app.css">
+<link rel="stylesheet" href="../css/features.css">
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/components.css">
+<link rel="stylesheet" href="ds.css">
+</head>
+<body class="ds">
+<div class="ds-side">
+  <a class="ds-brand" href="#top" aria-label="Getsnack Design System"><span class="tile"><svg viewBox="0 0 161 160"><path d="M83.4129 88.6572C79.9151 88.6572 75.0921 86.9075 75.0921 82.3177C75.0921 75.965 81.8829 74.8712 86.2548 74.8712C98.0734 74.8712 104.644 79.6941 109.249 91.0744C100.491 88.6572 92.8258 88.6572 83.4129 88.6572ZM78.808 20.3566C110.085 20.3566 130.366 34.8002 144.885 56.2757C149.438 50.4108 154.839 45.2283 160.922 40.8816C142.121 15.8318 115.719 -0.000183105 77.934 -0.000183105C36.7811 -0.000183105 0 34.5938 0 78.3689C0 123.251 30.4264 156.52 75.9661 156.52C91.9518 156.52 111.435 150.18 123.036 138.58C124.786 145.576 126.753 152.584 129.171 159.375L145.554 153.177L147.124 152.584C140.05 133.989 138.031 108.693 130.135 88.7221C122.869 70.358 110.638 56.4821 84.9429 56.4821C69.8446 56.4821 53.8589 65.6767 53.8589 82.3177C53.8589 97.4155 66.7713 106.828 81.0072 106.828C91.514 106.828 113.623 105.298 117.57 118.66C107.488 129.386 89.7659 136.163 74.874 136.163C41.1662 136.163 20.3575 111.651 20.3575 78.3689C20.3575 44.2261 46.8499 20.3566 78.808 20.3566Z"/></svg></span><div><b>Getsnack</b><small>Design System</small></div></a>
+  <label class="ds-search"><svg width="16" height="16" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="Pesquisar componente" aria-label="Pesquisar componente" autocomplete="off"></label>
+  <nav id="toc" aria-label="Componentes"></nav>
+  <div class="ds-links"><a class="ds-guide" href="../AI_GUIDELINES.md"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Guia para IA e desenvolvimento</a><a class="ds-guide" href="../index.html"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Voltar para o app</a></div>
+</div>
+<main class="ds-main">
+  <header class="ds-hero" id="top"><div class="ds-hero-tx"><span class="ds-eyebrow">Sistema do gestor</span><h1>Design System</h1><p>Componentes, estados e regras de uso para construir as telas do gestor Getsnack com consistência.</p><div class="ds-meta"><div><b id="ncomp">0</b><span>componentes</span></div><div><b id="ngrp">0</b><span>categorias</span></div><div><b>Montserrat</b><span>fonte do sistema</span></div></div></div><span class="ds-hero-mk" aria-hidden="true"><svg viewBox="0 0 161 160"><path d="M83.4129 88.6572C79.9151 88.6572 75.0921 86.9075 75.0921 82.3177C75.0921 75.965 81.8829 74.8712 86.2548 74.8712C98.0734 74.8712 104.644 79.6941 109.249 91.0744C100.491 88.6572 92.8258 88.6572 83.4129 88.6572ZM78.808 20.3566C110.085 20.3566 130.366 34.8002 144.885 56.2757C149.438 50.4108 154.839 45.2283 160.922 40.8816C142.121 15.8318 115.719 -0.000183105 77.934 -0.000183105C36.7811 -0.000183105 0 34.5938 0 78.3689C0 123.251 30.4264 156.52 75.9661 156.52C91.9518 156.52 111.435 150.18 123.036 138.58C124.786 145.576 126.753 152.584 129.171 159.375L145.554 153.177L147.124 152.584C140.05 133.989 138.031 108.693 130.135 88.7221C122.869 70.358 110.638 56.4821 84.9429 56.4821C69.8446 56.4821 53.8589 65.6767 53.8589 82.3177C53.8589 97.4155 66.7713 106.828 81.0072 106.828C91.514 106.828 113.623 105.298 117.57 118.66C107.488 129.386 89.7659 136.163 74.874 136.163C41.1662 136.163 20.3575 111.651 20.3575 78.3689C20.3575 44.2261 46.8499 20.3566 78.808 20.3566Z"/></svg></span></header>
+  <section class="ds-card" id="fundamentos" data-search="cores tokens tipografia fonte espacamento raio fundamentos icones iconografia icone">
+    <h2>Fundamentos</h2>
+    <h3>Cores</h3><div class="ds-sw" id="sw"></div>
+    <h3>Tipografia</h3>
+    <div class="ds-type"><div><span style="font-size:20px;font-weight:600">Título da página 20/600</span></div><div><span style="font-size:15px;font-weight:600">Título de card 15/600</span></div><div><span style="font-size:13px;font-weight:500">Texto e campos 13/500</span></div><div><span style="font-size:12px;color:var(--muted)">Rótulo e apoio 12/500</span></div><div><span style="font-size:11px;color:var(--muted)">Legenda 11/500</span></div></div>
+    <p class="ds-note">Fonte Montserrat. Desktop usa tamanhos pequenos; só os campos do celular sobem para 16 px.</p>
+    <h3>Ícones</h3><p class="ds-note" style="margin-top:0">Traço de 2 px, cantos arredondados, sem preenchimento. Use pelo nome com <code>ic('nome', tamanho)</code>: 16 px em botões e tabelas, 18 px no menu.</p><div class="ds-icons" id="icons"></div>
+    <h3>Espaçamento e raios</h3>
+    <div class="ds-sp" id="sp"></div>
+  </section>
+  <div id="list"></div>
+  <p class="ds-empty" id="none" hidden>Nenhum componente encontrado.</p>
+</main>
+<script src="catalog.js"></script>
+<script src="ds.js"></script>
+</body>
+</html>
