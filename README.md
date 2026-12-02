@@ -1,7 +1,7 @@
 # GetSnack: sistema do gestor (protótipo)
 
 Protótipo navegável do redesign do sistema do gestor da GetSnack, com o Design System e o guia para desenvolvimento com IA.
-
+Link do protótipo: https://rayanearaujoc.github.io/getsnack/
 ## Como abrir
 
 Não precisa instalar nada. Abra `index.html` no navegador, ou rode um servidor local:
