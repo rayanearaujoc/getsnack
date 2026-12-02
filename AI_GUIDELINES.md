@@ -39,6 +39,7 @@ Estes são erros que IAs cometem com frequência ao gerar telas. Todos já acont
 | Sobretítulo "Marca, Módulo" acima do título | Título direto |
 | Tag em pílula para nome principal | Nome em texto grande |
 | Segmento cinza (botões colados) para escolha única em formulário | Opção única: pílulas com bolinha que vira check (`.tk-cp.rd`) |
+| Obrigar a clicar no olho para abrir o item | A linha inteira abre o "ver"; o olho continua como atalho visível |
 | Lixeira antes do olho nas ações da linha | Ordem das ações: ver primeiro, depois editar, por último excluir |
 | Ícone de erro/sucesso dentro de bolinha com fundo colorido | Só o ícone com traço na cor do estado, sem fundo (`.lgn-er`, `.gs-toast__ic`) |
 | 3 campos na mesma linha | No máximo **2 por linha**; campo principal sozinho |

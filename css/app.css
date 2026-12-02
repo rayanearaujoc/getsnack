@@ -890,3 +890,25 @@ aside ::-webkit-scrollbar-thumb,aside{scrollbar-color:#55575b transparent}aside 
 @media(max-width:860px){.es-pv1,.es-pf{flex-direction:column}.es-lb .es-del{flex:none}}
 .es-grid>*{min-width:0}
 @media(max-width:860px){.es-grid{grid-template-columns:minmax(0,1fr)!important}.es-lb .gs-btn{min-width:0;padding:0 10px}.es-ft{flex-wrap:wrap}.es-lh .es-pn{flex:1}}
+/* Inputs: fonte menor no desktop */
+@media(min-width:861px){.gs-input,.gs-select,.srch input,.fsel b,.gs-textarea{font-size:13px!important}.gs-input,.gs-select{height:40px}.gs-input::placeholder,.srch input::placeholder{font-size:13px}}
+/* Respiro nos links de DANFE */
+.es-sh{margin-top:4px}.es-shp{margin:6px 0 16px}.es-links{gap:12px}.es-lk{padding:14px 18px}.es-lk small{margin-top:4px;line-height:18px}
+/* Nova entrada: busca larga e botão sem espaço extra */
+.es-am .gm-bd{padding-top:20px}.es-am .es-bc{margin:0}.es-am .srch{width:100%;height:40px}
+.es-dhr{display:flex!important;align-items:center;justify-content:space-between;gap:16px}.es-ch{display:flex;gap:8px}
+.es-ch .gs-btn.is-on{border-color:var(--primary);color:var(--primary);background:#f1f7f3}
+@media(min-width:861px){.es-scan:not(.typ) .es-row{display:none}.es-scan.typ .es-row{padding-top:16px;border-top:1px solid var(--border);margin-top:4px}}
+@media(max-width:860px){.es-dhr{display:none!important}}
+/* DANFE com respiro de verdade */
+.es-sh{font-size:14px!important;margin:0!important}
+.es-shp{font-size:12px;line-height:18px;color:var(--muted);margin:6px 0 20px!important}
+.es-links{gap:12px!important}
+.es-lk{padding:16px 20px!important}.es-lk b{line-height:20px}.es-lk small{margin-top:6px!important;line-height:18px!important}
+.es-dhs{display:block;font-size:12px;color:var(--muted);margin-top:4px;font-weight:400}
+tbody tr:has(.hs-eye,button[title^="Ver"]){cursor:pointer}
+.rp-br1 .gs-logo{height:18px;width:auto;flex:none;display:block;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+/* Coluna Ações: título centralizado com os botões e coluna justa */
+th.us-acth,td.us-acth{width:1%!important;white-space:nowrap;text-align:center!important;padding-left:16px!important;padding-right:24px!important}
+.us-ac{justify-content:center!important}
+.gs-logo{stroke:none!important}

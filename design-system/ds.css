@@ -131,3 +131,4 @@ body.ds{margin:0;display:flex;align-items:flex-start;min-height:100vh;background
 .ds-prev .ds-cam .es-vf{width:220px;height:140px}.ds-prev .ds-cam .es-tip{text-align:center;padding:0 20px}
 .ds-prev .ds-cam .es-ln{animation-name:ds-sc}.ds-prev .ds-cam.ok .es-ln{top:69px}
 @keyframes ds-sc{from{top:12px}to{top:126px}}
+.ds-logo-box{display:flex;align-items:center;padding:28px;border:1px solid var(--border);border-radius:12px;background:#fff;margin-bottom:8px}

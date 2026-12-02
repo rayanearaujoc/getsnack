@@ -25,25 +25,26 @@ const nfKey=n=>('5226'+'11'+n.cnpj.replace(/\D/g,'')+'55'+n.s.padStart(3,'0')+St
 const nfBd=st=>st==='c'?'<span class="tk-badge">Concluída</span>':`<span class="hs-bd${st==='a'?' md':''}">${NFST[st]}</span>`;
 const NFdef={per:'all',st:'',pg:0},nfS=hsNew({st:'',q:''});
 /* Escanear NF-e */
-let esKey='';
+let esKey='',esTyp=false;
 const esAdj=()=>NF.filter(n=>n.st==='a');
 PG['Escanear NF-e']=()=>{const aj=esAdj();return `<div class="ix tk hs es es-sc">
- <div class="gs-card es-scan">
+ <div class="gs-card es-scan${esTyp||esKey?' typ':''}">
   <button class="es-frame es-mob" data-escam aria-label="Abrir scanner">${ic('frame',30)}<span>Escaneie ou digite o código de barras da nota</span></button>
   <button class="gs-btn gs-btn--primary es-big es-mob" data-escam>${ic('scan',18)}Abrir scanner</button>
   <div class="es-or es-mob"><span>ou digite</span></div>
-  <b class="es-dh">Ler nota fiscal</b>
+  <div class="es-dhr es-dsk"><div><b class="es-dh">Ler nota fiscal</b><span class="es-dhs">Use a câmera ou digite o código da nota.</span></div><div class="es-ch"><button class="gs-btn" data-escam>${ic('scan',16)}Usar câmera</button><button class="gs-btn${esTyp?' is-on':''}" data-estyp>${ic('edit',16)}Digitar código</button></div></div>
   <div class="es-row"><div class="gs-field"><label class="gs-label" for="eskey">Chave da NF-e ou código da nota</label><input class="gs-input" id="eskey" inputmode="numeric" autocomplete="off" placeholder="44 números da chave de acesso" value="${esKey}"><span class="gs-error" hidden>A chave tem 44 números.</span></div>
-  <div class="es-acts"><button class="gs-btn es-dsk" data-escam>${ic('scan',16)}Usar câmera</button><button class="gs-btn gs-btn--primary es-big" id="esok"${esKey?'':' disabled'}>${ic('check',16)}Confirmar nota</button></div></div>
+  <div class="es-acts"><button class="gs-btn gs-btn--primary es-big" id="esok"${esKey?'':' disabled'}>${ic('check',16)}Confirmar nota</button></div></div>
  </div>
  <button class="gs-card es-adj es-mob" data-esadj><span class="tk-kic">${ic('alert',18)}</span><span><b>Notas aguardando ajuste</b><small>Notas com diferença na conferência</small></span><span class="hs-bd md">${aj.length}</span>${ic('right',16)}</button>
- <div class="es-dsk"><h2 class="es-h2">Aguardando ajuste</h2>${nfTbl(aj,aj.length,0,'Nenhuma nota aguardando ajuste.')}</div>
+ <div class="es-dsk"><h2 class="es-h2">Aguardando ajuste</h2>${nfTbl(aj,aj.length,0,'Nenhuma nota aguardando ajuste.',1)}</div>
 </div>`};
 PGi['Escanear NF-e']=()=>{const ct=$('ct'),inp=$('eskey'),ok=$('esok'),er=inp.nextElementSibling;ct.onchange=null;ct.onkeydown=null;
  ct.oninput=e=>{if(e.target===inp){esKey=inp.value.replace(/\D/g,'').slice(0,44);inp.value=esKey;ok.disabled=!esKey;er.hidden=true;inp.removeAttribute('aria-invalid')}};
  ct.onclick=e=>{const q=s=>e.target.closest(s);
   if(q('[data-escam]')){esCam(k=>{esKey=k;inp.value=k;ok.disabled=false;er.hidden=true;inp.removeAttribute('aria-invalid')});return}
   const nb=q('[data-nfit]');if(nb){nfOpen(nb.dataset.nfit);return}
+  if(q('[data-estyp]')){esTyp=true;render();setTimeout(()=>{const i=$('eskey');if(i)i.focus()},0);return}
   if(q('[data-esadj]')){nfS.st='a';nfS.pg=0;act='Acompanhar NF-e';render();return}
   if(q('#esok')){if(esKey.length<8){er.hidden=false;inp.setAttribute('aria-invalid','true');inp.focus();return}
    ok.disabled=true;ok.innerHTML='<span class="sp"></span>Enviando';setTimeout(()=>{esKey='';render();gsToast('Nota enviada para conferência')},700)}}};
@@ -60,7 +61,7 @@ function esCam(done,tip){const ov=document.createElement('div');ov.className='es
 
 /* Acompanhar NF-e */
 const nfList=()=>{const q=(nfS.q||'').toLowerCase().replace(/[.\/-\s]/g,'');return NF.filter(n=>(!nfS.st||n.st===nfS.st)&&hsIn(nfS,n.at)&&(!q||(n.n+' '+n.f+' '+n.cnpj+' '+nfKey(n)).toLowerCase().replace(/[.\/-\s]/g,'').includes(q)))};
-const nfTbl=(rows,tot,pg,em)=>hsTbl([['Nota'],['Fornecedor'],['Registrada em'],['Itens','r'],['Valor','r'],['Situação'],['Ações','us-acth']],rows.map(n=>`<tr><td><b>Nº ${n.n}</b><small class="es-sub">NF-e, série ${n.s}, GO</small></td><td><span class="es-nm">${tkEsc(n.f)}</span><small class="es-sub">${n.cnpj}</small></td><td class="mu">${hDT(n.at)}</td><td class="r mu">${n.it}</td><td class="r"><b>${esR(n.v)}</b></td><td>${nfBd(n.st)}</td><td class="us-acth"><div class="us-ac"><button class="gs-ib" data-nfit="${n.n}" title="Ver nota" aria-label="Ver nota ${n.n}">${ic('eye',16)}</button></div></td></tr>`),tot,pg,'notas',em);
+const nfTbl=(rows,tot,pg,em,ck)=>hsTbl([['Nota'],['Fornecedor'],['Registrada em'],['Itens','r'],['Valor','r'],['Situação'],['Ações','us-acth']],rows.map(n=>`<tr><td><b>Nº ${n.n}</b><small class="es-sub">NF-e, série ${n.s}, GO</small></td><td><span class="es-nm">${tkEsc(n.f)}</span><small class="es-sub">${n.cnpj}</small></td><td class="mu">${hDT(n.at)}</td><td class="r mu">${n.it}</td><td class="r"><b>${esR(n.v)}</b></td><td>${nfBd(n.st)}</td><td class="us-acth"><div class="us-ac">${ck?`<button class="gs-ib us-act" data-nfit="${n.n}" title="Conferir nota" aria-label="Conferir nota ${n.n}">${ic('check',16)}</button>`:`<button class="gs-ib" data-nfit="${n.n}" title="Ver nota" aria-label="Ver nota ${n.n}">${ic('eye',16)}</button>`}</div></td></tr>`),tot,pg,'notas',em);
 const nfCard=n=>`<article class="gs-card es-nf"><div class="es-nfh"><div><small>NF-e</small><b>Nº ${n.n}</b><span class="mu">Série ${n.s}, GO</span></div>${nfBd(n.st)}</div>
  <p class="es-nff">${tkEsc(n.f)}</p><span class="mu es-cn">${n.cnpj}</span>
  <div class="es-ft"><span class="es-dt">${ic('cal',14)}${hDT(n.at)}</span><b class="es-v">${esR(n.v)}</b></div>
@@ -87,9 +88,9 @@ const esK=p=>p.c+'›'+p.sc;
 const esNF=s=>(s.f||[]).length;
 const esFBtn=s=>`<button class="fb vd-fbtn${esNF(s)?' act':''}" data-esfil>${ic('filter',14)}<b>Filtros</b>${esNF(s)?`<span class="vd-n">${esNF(s)}</span>`:''}</button>`;
 function esDrawer(s,base,word,apply){let d=[...(s.f||[])];const draw=()=>{const cats=[...new Set(base.map(p=>p.c))].sort(),n=base.filter(p=>!d.length||d.includes(esK(p))).length;
- return `<div class="gs-overlay gs vd-ov"><aside class="vd-drw" role="dialog" aria-modal="true" aria-label="Filtros"><header><h3>Filtros</h3><button class="gs-modal__x" style="position:static" data-vx aria-label="Fechar">${ic('x',16)}</button></header>
+ return `<div class="gs-overlay gs vd-ov"><div class="vd-drw" role="dialog" aria-modal="true" aria-label="Filtros"><header><h3>Filtros</h3><button class="gs-modal__x" style="position:static" data-vx aria-label="Fechar">${ic('x',16)}</button></header>
  <div class="vd-dbody">${cats.map(c=>`<section><h4>${c}</h4>${[...new Set(base.filter(p=>p.c===c).map(p=>p.sc))].sort().map(v=>{const k=c+'›'+v,on=d.includes(k);return `<button class="vd-ck${on?' is-on':''}" data-fk="${tkEsc(k)}" role="checkbox" aria-checked="${on}"><span class="gs-box">${ic('check',11)}</span><span class="l">${tkEsc(v)}</span><em>${vdN(base.filter(p=>esK(p)===k).length)}</em></button>`}).join('')}</section>`).join('')}</div>
- <footer><button class="gs-btn" data-vclr>Limpar</button><button class="gs-btn gs-btn--primary" data-vapply style="flex:1">Ver ${vdN(n)} ${word}</button></footer></aside></div>`};
+ <footer><button class="gs-btn" data-vclr>Limpar</button><button class="gs-btn gs-btn--primary" data-vapply style="flex:1">Ver ${vdN(n)} ${word}</button></footer></div></div>`};
  document.body.insertAdjacentHTML('beforeend',draw());let ov=document.querySelector('.vd-ov');
  const close=()=>{ov.remove();document.removeEventListener('keydown',esc)},esc=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',esc);
  const re=()=>{const sc=ov.querySelector('.vd-dbody').scrollTop,h=draw();ov.outerHTML=h;ov=document.querySelector('.vd-ov');ov.style.animation='none';ov.querySelector('.vd-drw').style.animation='none';ov.querySelector('.vd-dbody').scrollTop=sc;ov.onclick=click};

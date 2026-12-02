@@ -37,3 +37,7 @@ const WIP={
  'Hist. remoções':['Histórico de remoções.',['/history/removals','/inventory/removals']],
  'Hist. perdas':['Histórico de perdas.',['/history/thefts']]};
 Object.keys(WIP).forEach(k=>{if(!PG[k])PG[k]=()=>`<div class="ix wip"><div class="gs-card"><div class="gs-emptystate"><span class="gs-emptystate__ic">${ic('edit',20)}</span><b>${k} ainda não foi redesenhada</b><p>${WIP[k][0]} Telas do sistema atual que entram aqui:</p><ul>${WIP[k][1].map(r=>`<li>${r}</li>`).join('')}</ul></div></div></div>`;});
+
+/* Clicar na linha da tabela abre o "ver" da linha (ação principal) */
+document.addEventListener('click',e=>{const tr=e.target.closest('tbody tr');if(!tr||e.target.closest('button,a,input,select,label,textarea,[data-tt]'))return;
+ const v=tr.querySelector('.hs-eye,button[title^="Ver"]');if(v)v.click()});

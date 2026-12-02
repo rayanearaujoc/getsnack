@@ -20,7 +20,7 @@ const HPD=(()=>{const at=hD(11,30,15,20),l=[['Bauducco Choco Biscuit Branco Netf
 /* Estado e componentes comuns */
 const HPK=['all','h','7','30','m','p','c'];
 const hsNew=x=>Object.assign({per:'all',cu:[tkD0(6),tkD1(0)],pg:0},x);
-const HS={rp:hsNew({g:''}),rm:hsNew({}),pd:hsNew({g:'',q:'',m:''})};
+const HS={rp:hsNew({g:''}),rm:hsNew({g:''}),pd:hsNew({g:'',q:'',m:''})};
 const hsIn=(s,d)=>{if(s.per==='all')return true;const r=s.per==='c'?s.cu:TKPR[s.per][1]();return d>=r[0]&&d<=r[1]};
 const hsPl=k=>k==='all'?'Todo o período':TKPR[k][0];
 const hsLbl=s=>{if(s.per!=='c')return hsPl(s.per);const a=tkFm(s.cu[0]),b=tkFm(s.cu[1]);return a===b?a:a+' a '+b};
@@ -104,10 +104,10 @@ S['Relatório de conferência']={parent:'Hist. reposição',acts:[]};SUBi['Relat
 PA['Relatório de conferência']=()=>`<button class="btn pri" data-rprint>${ic('download',16)}Exportar PDF</button>`;
 PDS['Relatório de conferência']=()=>{const x=HRP[HS.conf||0];return `${tkEsc(x.g)}, contagem em ${hDTf(x.at)}`};
 /* Hist. remoções */
-const HRMdef={per:'all'};
-PG['Hist. remoções']=()=>{const s=HS.rm,l=HRM.filter(r=>hsIn(s,r.at)),rows=hsPage(l,s);
+const HRMdef={g:'',per:'all'};
+PG['Hist. remoções']=()=>{const s=HS.rm,l=HRM.filter(r=>(!s.g||r.loc===s.g)&&hsIn(s,r.at)),rows=hsPage(l,s);
  return `<div class="ix tk hs">${hsKp([['Registros',vdN(l.length)],['Unidades removidas','−'+vdN(l.reduce((a,r)=>a+r.q,0)),1]])}
- <div class="flt">${hsPer(s)}${hsClr(s,HRMdef)}</div>
+ <div class="flt">${hsSel('Gôndola','g',hsGo(),s.g)}${hsPer(s)}${hsClr(s,HRMdef)}</div>
  ${hsTbl([['Produto'],['Local'],['Motivo'],['Tipo'],['Registrado por'],['Data'],['Quantidade','r']],rows.map(r=>`<tr><td class="hs-nm"><span class="p-nm">${pTh()}${tkEsc(r.n)}</span></td><td class="mu">${tkEsc(r.loc)}</td><td class="mu">${r.mot}</td><td>${r.tp==='d'?'<span class="hs-bd hi">Descarte</span>':'<span class="hs-bd">Excluído do inventário</span>'}</td><td class="mu">${r.by||'Não informado'}</td><td class="mu">${hDT(r.at)}</td><td class="r hs-neg">−${r.q}</td></tr>`),l.length,s.pg,'registros','Nenhuma remoção encontrada nesse período.')}</div>`};
 PGi['Hist. remoções']=()=>hsWire(HS.rm,HRMdef);
 /* Hist. perdas */
