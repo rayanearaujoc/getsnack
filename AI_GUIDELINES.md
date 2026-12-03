@@ -138,3 +138,5 @@ js/
 assets/                 # imagens (fundo do login)
 design-system/          # catálogo pesquisável de componentes
 ```
+
+- Login (protótipo): link discreto no rodapé "Protótipo, ver como gestor / repositor". Gestor = visão de computador; Repositor = visão de celular. Se a tela não for da visão escolhida, o sistema abre num quadro com a largura certa (`?sim=g|r`).

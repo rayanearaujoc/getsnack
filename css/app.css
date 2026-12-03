@@ -1233,3 +1233,14 @@ select.gs-select:invalid{color:var(--muted)}select.gs-select option{color:var(--
 @media (max-width:860px){.gs-modal .gm-hd{padding-bottom:12px}}
 @media (max-width:860px){body.m-on .hd .m-bk~.crumbs{padding-left:0}}
 @media(max-width:860px){.es-pf .es-addph{align-self:stretch;width:100%;height:132px}}
+/* Login: escolher visão (protótipo) — discreto */
+.lgn-role{position:absolute;z-index:2;right:48px;bottom:28px;display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+.lgn-role button{border:0;background:none;padding:2px 0;font:inherit;font-size:11px;color:var(--muted);cursor:pointer}
+.lgn-role button.on{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.lgn-role i{font-style:normal;color:var(--border)}
+@media(max-width:860px){.lgn-role{position:static;justify-content:center;margin-top:28px}}
+.gsim{position:fixed;inset:0;z-index:9999;background:#f3f5f4;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.gsim.fit{align-items:flex-start;justify-content:flex-start;background:#fff}
+.gsim-w{overflow:hidden;flex:none;border-radius:20px;border:1px solid var(--border);box-shadow:0 8px 24px rgba(20,27,25,.06);background:#fff}
+.gsim.fit .gsim-w{border:0;border-radius:0;box-shadow:none}
+.gsim iframe{border:0;display:block;background:#fff}
