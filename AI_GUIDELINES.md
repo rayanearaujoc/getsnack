@@ -40,6 +40,10 @@ Estes são erros que IAs cometem com frequência ao gerar telas. Todos já acont
 | Tag em pílula para nome principal | Nome em texto grande |
 | Segmento cinza (botões colados) para escolha única em formulário | Opção única: pílulas com bolinha que vira check (`.tk-cp.rd`) |
 | Obrigar a clicar no olho para abrir o item | A linha inteira abre o "ver"; o olho continua como atalho visível |
+| Tabela espremida ou rótulo/valor em cada linha no celular | Card próprio: foto ou ícone, nome, linha cinza de apoio, selo e o número principal grande à direita |
+| Menu hambúrguer no celular | Barra de 5 abas fixa embaixo (Início, Reposição, Estoque, Relatórios, Histórico); cada aba abre uma página de atalhos; dentro da página, Voltar no topo |
+| Modal centralizado no celular | No celular todo modal abre como bottom sheet, preso embaixo, com cantos de cima arredondados |
+| Input com fonte 16 px no celular | Fonte de 14 px; o meta viewport com maximum-scale=1 evita o zoom do iPhone |
 | Lixeira antes do olho nas ações da linha | Ordem das ações: ver primeiro, depois editar, por último excluir |
 | Ícone de erro/sucesso dentro de bolinha com fundo colorido | Só o ícone com traço na cor do estado, sem fundo (`.lgn-er`, `.gs-toast__ic`) |
 | 3 campos na mesma linha | No máximo **2 por linha**; campo principal sozinho |

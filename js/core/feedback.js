@@ -2,7 +2,7 @@
 function gsToast(msg,o={}){let w=document.getElementById('gsToasts');if(!w){w=document.createElement('div');w.id='gsToasts';w.className='gs-toasts gs';document.body.appendChild(w);}
  const t=document.createElement('div');t.className='gs-toast'+(o.error?' gs-toast--error':'');t.setAttribute('role',o.error?'alert':'status');
  t.innerHTML=`<span class="gs-toast__ic">${ic(o.error?'alert':'check',16)}</span><div class="gs-toast__tx">${tkEsc(msg)}${o.sub?`<small>${tkEsc(o.sub)}</small>`:''}</div>${o.undo?'<button class="gs-toast__act">Desfazer</button>':''}<button class="gs-toast__x" aria-label="Fechar">${ic('x',14)}</button>`;
- w.appendChild(t);let tm;const bye=()=>{clearTimeout(tm);t.classList.add('is-out');setTimeout(()=>t.remove(),200)};const arm=()=>{if(!o.error)tm=setTimeout(bye,o.undo?6000:4000)};
+ w.appendChild(t);let tm;const bye=()=>{clearTimeout(tm);t.classList.add('is-out');setTimeout(()=>t.remove(),200)};const arm=()=>{if(!o.error)tm=setTimeout(bye,o.undo?5000:2200)};
  t.onmouseenter=()=>clearTimeout(tm);t.onmouseleave=arm;t.querySelector('.gs-toast__x').onclick=bye;
  if(o.undo)t.querySelector('.gs-toast__act').onclick=()=>{o.undo();bye()};arm();}
 /* ===== DS: modal de confirmação ===== */
@@ -41,3 +41,4 @@ Object.keys(WIP).forEach(k=>{if(!PG[k])PG[k]=()=>`<div class="ix wip"><div class
 /* Clicar na linha da tabela abre o "ver" da linha (ação principal) */
 document.addEventListener('click',e=>{const tr=e.target.closest('tbody tr');if(!tr||e.target.closest('button,a,input,select,label,textarea,[data-tt]'))return;
  const v=tr.querySelector('.hs-eye,button[title^="Ver"]');if(v)v.click()});
+

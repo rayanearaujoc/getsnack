@@ -33,8 +33,9 @@ function tkFiltered(){return TKlist.filter(t=>{
  if(tkf.gond&&!t.gond.includes(tkf.gond))return false;
  if(tkf.rpt&&t.repeat!==tkf.rpt)return false;
  return true;}).sort((a,b)=>b.criada.localeCompare(a.criada)||b.id-a.id);}
-const TKPS=10;
-function tkPgn(pg,total,word){const np=Math.max(1,Math.ceil(total/TKPS)),o=pg*TKPS,n=Math.min(TKPS,total-o);
+let TKPS=10;
+function tkPgn(pg,total,word){if(matchMedia('(max-width:860px)').matches){const sh=Math.min(total,(pg+1)*TKPS);return total>sh?`<div class="m-more" data-more><span class="m-spin"></span>Carregando mais ${word}</div>`:(total>TKPS?`<div class="m-end">Você viu todos os ${total} ${word}</div>`:'')}
+const np=Math.max(1,Math.ceil(total/TKPS)),o=pg*TKPS,n=Math.min(TKPS,total-o);
  return `<div class="pgn"><span>${total?`Mostrando ${o+1}–${o+n} de ${total} ${word}`:`Nenhum resultado`}</span><div><span>${pg+1} / ${np}</span><button class="pgb pv" data-pg="prev" aria-label="Página anterior"${pg===0?' disabled':''}>${ic('down',14)}</button><button class="pgb nx" data-pg="next" aria-label="Próxima página"${pg>=np-1?' disabled':''}>${ic('down',14)}</button></div></div>`;}
 function tkCardHTML(){const all=tkFiltered(),np=Math.max(1,Math.ceil(all.length/TKPS));tkf.pg=Math.min(tkf.pg||0,np-1);const rows=all.slice(tkf.pg*TKPS,tkf.pg*TKPS+TKPS);
  return `<div class="tw"><table>
@@ -162,12 +163,12 @@ const TKPR={h:['Hoje',()=>[tkD0(0),tkD1(0)]],o:['Ontem',()=>[tkD0(1),tkD1(1)]],'
  m:['Este mês',()=>{const a=tkD0(0);a.setDate(1);return [a,tkD1(0)];}],p:['Mês passado',()=>{const a=tkD0(0);a.setDate(1);a.setMonth(a.getMonth()-1);const b=tkD0(0);b.setDate(0);b.setHours(23,59,59,999);return [a,b];}],c:['Personalizado',null]};
 const TKPK=['h','o','7','30','m','p','c'];
 let tkx={q:'',rep:'',st:'',per:'7',cu:[tkD0(6),tkD1(0)],pg:0};
-const tkxHasF=()=>!!(tkx.q||tkx.rep||tkx.st||tkx.per!=='7');
+const tkxHasF=()=>!!(tkx.q||(tkx.rep&&!matchMedia('(max-width:860px)').matches)||tkx.st||tkx.per!=='7');
 const tkxRange=()=>tkx.per==='c'?tkx.cu:TKPR[tkx.per][1]();
 const tkFm=d=>d.getDate()+' '+tkMes[d.getMonth()];
 const tkIso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 function tkxPerLabel(){if(tkx.per!=='c')return TKPR[tkx.per][0];const r=tkx.cu,a=tkFm(r[0]),b=tkFm(r[1]);return a===b?a:a+' – '+b;}
-function tkxKp(){const l=tkxFiltered(),d=l.filter(e=>e.status==='done');return hsKp([['Registros',vdN(l.length)],['Concluídas',vdN(d.length)],['Pendentes',vdN(l.length-d.length)],['Com foto',vdN(l.filter(e=>e.photo).length)]])}
+function tkxKp(){const l=tkxFiltered(),d=l.filter(e=>e.status==='done');if(matchMedia('(max-width:860px)').matches){const c=d.length;return `<div class="m-tk"><span class="m-tkt">Suas tarefas, ${tkxPerLabel().toLowerCase()}</span><div class="m-tkn"><div><b>${c}</b><span>${c===1?'tarefa concluída':'tarefas concluídas'}</span></div></div></div>`}return hsKp([['Registros',vdN(l.length)],['Concluídas',vdN(d.length)],['Pendentes',vdN(l.length-d.length)],['Com foto',vdN(l.filter(e=>e.photo).length)]])}
 function tkxFiltered(){const r=tkxRange();return TKX.filter(e=>{
  if(tkx.q){const q=tkx.q.toLowerCase();if(!(e.task.toLowerCase().includes(q)||e.rep.toLowerCase().includes(q)))return false;}
  if(tkx.rep&&e.rep!==tkx.rep)return false;
@@ -186,29 +187,29 @@ function tkxCardHTML(){const all=tkxFiltered(),np=Math.max(1,Math.ceil(all.lengt
  </tr>`).join(''):`<tr><td colspan="7" style="text-align:center;color:#505d57;padding:36px">Nenhum registro encontrado com esses filtros.</td></tr>`}</tbody>
   </table></div>${tkPgn(tkx.pg,all.length,'registros')}`;}
 function tkxPerHTML(){const r=tkxRange();return `<div id="hxpl">${TKPK.map(k=>`<button data-k="${k}"${k===tkx.per?' class="on"':''}>${TKPR[k][0]}${k===tkx.per?ic('check',14):''}</button>`).join('')}</div><div class="cu" id="hxcu"${tkx.per==='c'?'':' hidden'}><label>De<input type="date" id="hxd1" value="${tkIso(r[0])}"></label><label>Até<input type="date" id="hxd2" value="${tkIso(r[1])}"></label><button class="ap" id="hxap">Aplicar</button></div>`;}
-PG['Hist. tarefas']=()=>`<div class="ix tk hs"><div id="hxk">${tkxKp()}</div>
+PG['Hist. tarefas']=()=>{if(matchMedia('(max-width:860px)').matches)tkx.rep=TK.rep[0];else if(tkx.rep===TK.rep[0]&&window.tkxAuto)tkx.rep='';window.tkxAuto=matchMedia('(max-width:860px)').matches;return `<div class="ix tk hs"><div id="hxk">${tkxKp()}</div>
   <div class="flt">
-   <label class="srch tk-grow">${ic('search',16)}<input id="hxq" placeholder="Buscar por tarefa ou repositor" value="${tkEsc(tkx.q)}"></label>
-   <div class="fc"><span>Repositor</span><select id="hxr"><option value="">Todos</option>${TK.rep.map(r=>`<option${tkx.rep===r?' selected':''}>${r}</option>`).join('')}</select>${ic('down',14)}</div>
+   <label class="srch tk-grow">${ic('search',16)}<input id="hxq" placeholder="${matchMedia('(max-width:860px)').matches?'Buscar tarefa':'Buscar por tarefa ou repositor'}" value="${tkEsc(tkx.q)}"></label>
+   <div class="fc m-hide"><span>Repositor</span><select id="hxr"><option value="">Todos</option>${TK.rep.map(r=>`<option${tkx.rep===r?' selected':''}>${r}</option>`).join('')}</select>${ic('down',14)}</div>
    <div class="fc"><span>Status</span><select id="hxs"><option value="">Todos</option><option value="done"${tkx.st==='done'?' selected':''}>Concluídas</option><option value="pending"${tkx.st==='pending'?' selected':''}>Pendentes</option></select>${ic('down',14)}</div>
-   <div class="dd"><button class="fb" id="hxfb" aria-haspopup="true"><span>Período</span><b id="hxpv">${tkxPerLabel()}</b>${ic('down',14)}</button><div class="pp" id="hxpp" hidden>${tkxPerHTML()}</div></div>
+   ${matchMedia('(max-width:860px)').matches?`<div class="fc"><span>Período</span><select id="hxper">${TKPK.filter(k=>k!=='c').map(k=>`<option value="${k}"${k===tkx.per?' selected':''}>${TKPR[k][0]}</option>`).join('')}</select>${ic('down',14)}</div>`:`<div class="dd"><button class="fb" id="hxfb" aria-haspopup="true"><span>Período</span><b id="hxpv">${tkxPerLabel()}</b>${ic('down',14)}</button><div class="pp" id="hxpp" hidden>${tkxPerHTML()}</div></div>`}
    <button class="tk-clear" id="hxclr"${tkxHasF()?'':' hidden'}>Limpar filtros</button>
   </div>
   <div class="cd tk-tbl" id="hxcard">${tkxCardHTML()}</div>
- </div>`;
+ </div>`};
 PGi['Hist. tarefas']=()=>{
  const g=i=>document.getElementById(i);
- const upd=()=>{g('hxcard').innerHTML=tkxCardHTML();g('hxk').innerHTML=tkxKp();g('hxclr').hidden=!tkxHasF();g('hxpv').textContent=tkxPerLabel();};
- const close=()=>{g('hxpp').hidden=true;g('hxfb').classList.remove('open');};
+ const upd=()=>{g('hxcard').innerHTML=tkxCardHTML();g('hxk').innerHTML=tkxKp();g('hxclr').hidden=!tkxHasF();if(g('hxpv'))g('hxpv').textContent=tkxPerLabel();};
+ const close=()=>{if(!g('hxpp'))return;g('hxpp').hidden=true;g('hxfb').classList.remove('open');};
  $('ct').onkeydown=null;
  $('ct').oninput=e=>{if(e.target.id==='hxq'){tkx.q=e.target.value;tkx.pg=0;upd();}};
- $('ct').onchange=e=>{if(e.target.id==='hxr')tkx.rep=e.target.value;else if(e.target.id==='hxs')tkx.st=e.target.value;else return;tkx.pg=0;upd();};
+ $('ct').onchange=e=>{if(e.target.id==='hxper')tkx.per=e.target.value;else if(e.target.id==='hxr')tkx.rep=e.target.value;else if(e.target.id==='hxs')tkx.st=e.target.value;else return;tkx.pg=0;upd();};
  $('ct').onclick=e=>{const t=e.target;
   if(t.closest('#hxfb')){const was=!g('hxpp').hidden;g('hxpp').hidden=was;g('hxfb').classList.toggle('open',!was);return;}
   const k=t.closest('#hxpl button');if(k){tkx.per=k.dataset.k;tkx.pg=0;g('hxpp').innerHTML=tkxPerHTML();upd();if(tkx.per!=='c')close();return;}
   if(t.closest('#hxap')){const a=new Date(g('hxd1').value+'T00:00'),b=new Date(g('hxd2').value+'T23:59:59');if(!isNaN(a)&&!isNaN(b)){tkx.cu=a<=b?[a,b]:[new Date(g('hxd2').value+'T00:00'),new Date(g('hxd1').value+'T23:59:59')];tkx.pg=0;upd();close();}return;}
   if(t.closest('#hxpp'))return;
-  if(!g('hxpp').hidden)close();
+  if(g('hxpp')&&!g('hxpp').hidden)close();
   if(t.closest('#hxclr')){tkx={q:'',rep:'',st:'',per:'7',cu:[tkD0(6),tkD1(0)],pg:0};render();return;}
   const pg=t.closest('[data-pg]');if(pg){tkx.pg+=pg.dataset.pg==='next'?1:-1;upd();return;}
   const ph=t.closest('[data-ph]');if(ph){tkxLB(tkxFiltered()[+ph.dataset.ph]);return;}
