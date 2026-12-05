@@ -1,0 +1,18 @@
+{
+  "name": "getsnack-storybook",
+  "version": "1.0.0",
+  "description": "Storybook do Design System Getsnack (lê design-system/catalog.js e o CSS do app)",
+  "scripts": {
+    "gerar": "node scripts/gerar-stories.mjs",
+    "storybook": "npm run gerar && storybook dev -p 6006",
+    "build-storybook": "npm run gerar && storybook build -o storybook-static"
+  },
+  "devDependencies": {
+    "@storybook/addon-docs": "^11.0.2",
+    "@storybook/html-vite": "^11.0.2",
+    "storybook": "^11.0.2",
+    "vite": "^8.4.1"
+  },
+  "private": true,
+  "type": "module"
+}

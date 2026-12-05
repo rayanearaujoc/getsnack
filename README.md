@@ -26,6 +26,20 @@ npx serve .
 
 Os scripts são JavaScript puro, sem build, e compartilham o escopo global. **A ordem dos `<script>` no `index.html` importa.**
 
+## Storybook
+
+O Design System também roda no Storybook, com cada componente e seus estados navegáveis, o HTML de cada estado e a troca de tamanho de tela (celular, tablet).
+
+```bash
+cd storybook
+npm install
+npm run storybook
+```
+
+Abre em `http://localhost:6006`. Para gerar a versão estática (para publicar): `npm run build-storybook`, que cria `storybook/storybook-static/`.
+
+O Storybook não tem cópia própria dos componentes: ele lê o CSS de `css/` e o catálogo `design-system/catalog.js`. Para mudar ou criar um componente, edite o `catalog.js`; as stories são geradas de novo toda vez que o Storybook roda. O app continua abrindo sem instalar nada.
+
 ## Dados
 
 Os números são de exemplo, montados a partir das telas do sistema atual. Nada se conecta a uma API.

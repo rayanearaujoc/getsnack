@@ -1,0 +1,22 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introdução" />
+
+# Getsnack · Design System
+
+Componentes do sistema do gestor, cada um com seus estados e as regras de uso e de "evitar".
+
+## De onde vêm os componentes
+
+O Storybook **não tem cópia própria** dos componentes. Ele lê:
+
+- o CSS real do app (`css/tokens.css`, `components.css`, `app.css`, `features.css`);
+- o catálogo `design-system/catalog.js`, a mesma fonte do `design-system/index.html`.
+
+Para mudar ou criar um componente, edite o `catalog.js`. Na próxima vez que o Storybook rodar, ele já aparece atualizado.
+
+## Como usar
+
+- **Canvas:** um estado por vez. Use a barra de cima para trocar o tamanho da tela (celular, tablet).
+- **Docs:** todos os estados do componente juntos, com o HTML de cada um em "Show code".
+- **Guia para IA:** `AI_GUIDELINES.md`, na raiz do repositório.
