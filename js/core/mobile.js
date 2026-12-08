@@ -4,21 +4,25 @@ P.upf='<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><pa
 P.home='<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>';
 P.repo='<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3.3 7.6 12 12.5l8.7-4.9M12 22v-9.5"/><path d="M17 3v4M15 5h4"/>';
 P.repf='<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 18v-3M12 18v-6M16 18v-4"/>';
-const MT=[['@Início','Início','home'],['@Reposição','Reposição','repo'],['@Estoque','Estoque','grid'],['@Relatórios','Relatórios','repf'],['@Histórico','Histórico','hist']];
+/* MT_COMPLETO e MH_COMPLETO: padrão mobile com todas as páginas (backlog, visão de gestor no celular).
+   O protótipo mostra a visão do repositor, igual ao HML (hml.reposicao.getsnack.com.br). */
+const MT_COMPLETO=[['@Início','Início','home'],['@Reposição','Reposição','repo'],['@Estoque','Estoque','grid'],['@Relatórios','Relatórios','repf'],['@Histórico','Histórico','hist']];
+const MT=MT_COMPLETO.filter(t=>t[0]!=='@Relatórios');
 const MG={g:['#e6f2ec','#1D7153'],a:['#fdf0e1','#a35a0b'],r:['#fdeceb','#c0392b'],p:['#efeafd','#6d4bd1'],b:['#e8f0fb','#2f64b5']};
 const MH={
  '@Reposição':{t:'Reposição',d:'Planeje, reponha e organize as gôndolas.',g:[[null,null,[['Planejar reposição','Separar antes de ir','cal','g'],['Reposição','Reabastecer gôndolas','open','g'],['Reconhecer produto','Identificar via câmera (IA)','scan','p'],['Planogramas','Distribuição dos produtos','grid','b'],['Tarefas','Checklist da reposição','tasks','a']]]]},
  '@Estoque':{t:'Estoque',d:'Consulte e gerencie seus produtos e entradas.',g:[['Entradas e notas','Receber mercadoria e cadastrar itens novos',[['Escanear NF-e','Importação em lote','upf','g'],['Acompanhar NF-e','Consultar e baixar notas','doc','g'],['Novo produto','Cadastrar via código de barras','frame','g']]],['Estoque e produtos','Consultar saldo, catálogo e registrar perdas',[['Inventário','Ver estoque atual','clip','a'],['Produtos','Consultar catálogo','box','a'],['Registrar perda','Remoção com autorização','trash','r']]]]},
  '@Relatórios':{t:'Relatórios',d:'Acompanhe os resultados e a operação.',g:[['Gestão e análise','Números do negócio e fechamento',[['Dashboard','Visão geral do negócio','grid','p'],['Indicadores financeiros','Métricas e vendas','chart','p'],['Vendas','Transações por gôndola e período','cart','p'],['Conciliação','Reposto × vendido','sync','p'],['Relatório','Extrato semanal','doc','p']]],['Administração','Equipe e acessos ao sistema',[['Usuários','Cadastrar, editar e desativar','users','b']]]]},
  '@Histórico':{t:'Histórico',d:'O que já foi feito e registrado.',g:[[null,null,[['Hist. reposição','Reabastecimentos','hist','g'],['Hist. remoções','Perdas manuais','fclock','r'],['Hist. perdas','Ocorrências e furtos','alert','r'],['Hist. tarefas','Tarefas concluídas','tasks','a']]]]}};
+const MH_COMPLETO=JSON.parse(JSON.stringify(MH));
+const MREP={'@Reposição':['Planejar reposição','Reposição','Reconhecer produto','Planogramas'],'@Estoque':['Escanear NF-e','Inventário','Registrar perda'],'@Histórico':['Hist. reposição','Hist. remoções','Hist. perdas']};
+delete MH['@Relatórios'];Object.keys(MREP).forEach(k=>MH[k].g=MH[k].g.map(g=>[g[0],g[1],g[2].filter(i=>MREP[k].includes(i[0]))]).filter(g=>g[2].length));
 const MOWN={};Object.keys(MH).forEach(h=>MH[h].g.forEach(g=>g[2].forEach(i=>{MOWN[i[0]]=h})));
 const mIco=(i,c)=>`<span class="m-ic">${ic(i in P?i:'grid',18)}</span>`;
-Object.keys(MH).forEach(k=>{PG[k]=()=>{const h=MH[k];return `<div class="m-hub"><div class="m-ht"><h1>${h.t}</h1></div>${h.g.map(g=>`<section class="m-sec">${g[0]?`<div class="m-sh"><b>${g[0]}</b></div>`:''}<div class="m-list">${g[2].map(i=>`<button class="m-row" data-mgo="${i[0]}">${mIco(i[2],i[3])}<span class="m-rt"><b>${i[0]}</b></span>${ic('right',16)}</button>`).join('')}</div></section>`).join('')}</div>`}});
+Object.keys(MH).forEach(k=>{PG[k]=()=>{const h=MH[k];return `<div class="m-hub"><div class="m-ht"><h1>${h.t}</h1></div>${h.g.map(g=>`<section class="m-sec">${g[0]?`<div class="m-sh"><b>${g[0]}</b></div>`:''}<div class="m-grid">${g[2].map(i=>`<button class="gs-card m-gc" data-mgo="${i[0]}">${mIco(i[2],i[3])}<span class="m-gcv">${ic('right',16)}</span><b>${i[0]}</b></button>`).join('')}</div></section>`).join('')}</div>`}});
 const mHr=()=>{const h=new Date().getHours();return h<12?'Bom dia':h<18?'Boa tarde':'Boa noite'};
 PG['@Início']=()=>`<div class="m-hub m-home"><div class="m-ht"><span class="m-hi">${mHr()},</span><h1>Rayane!</h1></div>
- <section class="m-sec"><h2 class="m-h2">Suas reposições</h2><div class="m-rep"><b>Nenhuma reposição planejada</b><p>Planeje a próxima reposição para manter as gôndolas abastecidas.</p><button class="gs-btn" data-mgo="Planejar reposição">Planejar reposição${ic('right',16)}</button></div></section>
- <section class="m-sec"><h2 class="m-h2">Precisam de atenção</h2><div class="m-list"><div class="m-row m-okr">${mIco('check','g')}<span class="m-rt"><b>Tudo em dia!</b><small>Nenhuma gôndola precisa de atenção no momento.</small></span></div></div></section>
- <section class="m-sec"><h2 class="m-h2">Ações rápidas</h2><div class="m-qa">${[['Escanear NF-e','upf','g'],['Registrar perda','trash','r'],['Indicadores financeiros','chart','p']].map(i=>`<button class="gs-card m-q" data-mgo="${i[0]}">${mIco(i[1],i[2])}<b>${i[0]}</b></button>`).join('')}</div></section></div>`;
+ <section class="m-sec"><h2 class="m-h2">Ações rápidas</h2><div class="m-grid">${[['Reconhecer produto','scan','p'],['Registrar perda','trash','r'],['Inventário','clip','a']].map(i=>`<button class="gs-card m-gc" data-mgo="${i[0]}">${mIco(i[1],i[2])}<span class="m-gcv">${ic('right',16)}</span><b>${i[0]}</b></button>`).join('')}</div></section></div>`;
 PDS['@Início']=PDS['@Reposição']=PDS['@Estoque']=PDS['@Relatórios']=PDS['@Histórico']=()=>'';
 let mFirst=true;
 const _render=render;
@@ -27,7 +31,9 @@ window.render=render=function(){
  if(act!==mAct){mAct=act;mN=1}TKPS=isM()?10*mN:10;
  if(isM()&&act==='Dashboard'&&!window.mDashOK){act='@Início'}
  if(!isM()&&act[0]==='@')act='Dashboard';
+ const _pk=window.__mpk,_nk=act+'|'+(sub||'');window.__mpk=_nk;
  _render();
+ if(isM()&&_pk&&_pk!==_nk&&!LOAD){const ct=$('ct');ct.classList.remove('m-in');void ct.offsetWidth;ct.classList.add('m-in');clearTimeout(window.__mit);window.__mit=setTimeout(()=>ct.classList.remove('m-in'),400)}
  const m=isM(),hub=act[0]==='@'&&!sub;document.body.classList.toggle('m-on',m);document.body.classList.toggle('m-hubp',m&&hub);
  let bar=$('mbar');if(!bar){bar=document.createElement('nav');bar.id='mbar';bar.className='m-bar';bar.setAttribute('aria-label','Menu principal');document.body.appendChild(bar);
   bar.onclick=e=>{const b=e.target.closest('[data-mt]');if(!b)return;window.mDashOK=false;act=b.dataset.mt;sub=null;render();$('ct').scrollTop=0}}
@@ -79,3 +85,10 @@ new MutationObserver(()=>mCards()).observe(document.getElementById('ct'),{childL
 
 /* Celular: rolagem infinita no lugar da paginação */
 (function(){const ct=document.getElementById('ct');let busy=false;ct.addEventListener('scroll',()=>{if(!isM()||busy)return;const mo=ct.querySelector('[data-more]');if(!mo)return;const r=mo.getBoundingClientRect();if(r.top<innerHeight+200){busy=true;setTimeout(()=>{const y=ct.scrollTop;mN++;render();ct.scrollTop=y;busy=false},350)}},{passive:true})})();
+
+/* Celular: sem esqueleto de carregamento (troca direto, com transição suave) */
+if(typeof goLoad==='function'){const _gl=goLoad;window.goLoad=goLoad=function(ms){if(!isM())return _gl(ms);clearTimeout(LT);LOAD=false;render();$('ct').scrollTop=0}}
+/* Celular: bottom sheets fecham deslizando para baixo */
+(function(){const rm=Element.prototype.remove;Element.prototype.remove=function(){
+ if(this.classList&&this.classList.contains('gs-overlay')&&isM()&&this.isConnected&&!this.__closing){this.__closing=1;this.classList.add('m-closing');setTimeout(()=>rm.call(this),200);return}
+ return rm.call(this)}})();

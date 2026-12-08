@@ -140,3 +140,7 @@ design-system/          # catálogo pesquisável de componentes
 ```
 
 - Login (protótipo): link discreto no rodapé "Protótipo, ver como gestor / repositor". Gestor = visão de computador; Repositor = visão de celular. Se a tela não for da visão escolhida, o sistema abre num quadro com a largura certa (`?sim=g|r`).
+- Celular, páginas principais (Início, Reposição, Estoque, Relatórios, Histórico): atalhos em cards de 2 colunas (`.m-grid` + `.gs-card.m-gc`: ícone neutro em cima, nome embaixo), não em lista.
+- Celular = visão do repositor (base: HML). Abas: Início, Reposição, Estoque, Histórico. Reposição: Planejar reposição, Reposição, Reconhecer produto, Planogramas. Estoque: Escanear NF-e, Inventário, Registrar perda. Histórico: reposição, remoções, perdas. As demais páginas ficam no backlog (`MT_COMPLETO`/`MH_COMPLETO` em js/core/mobile.js).
+- Cards de atalho sempre com seta (chevron) no canto e resposta ao toque/hover, para parecerem clicáveis.
+- Planejar reposição (js/pages/planejar.js, base HML /planning): Reposições planejadas (card verde) + Precisam de atenção + Separações (Ativas/Expiradas, 48h) + Nova separação em 4 etapas (Unidade, Separação, Validade, Resumo). Ao escolher a gôndola: folha "Como você quer montar a caixa?" (Importar planograma / Separar itens manuais; "Só manual" quando não tem planograma) e folha "Antes de iniciar" com as tarefas do momento "Separação – início" (obrigatórias e com foto bloqueiam o Continuar).
